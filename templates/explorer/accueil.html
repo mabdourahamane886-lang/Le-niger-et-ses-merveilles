@@ -702,32 +702,6 @@
       }
     }
 
-    #marketplace { background: var(--sand); }
-    .market-filtres, .market-grille {
-      display: grid;
-      gap: 16px;
-      margin: 20px 0;
-    }
-    .market-filtres { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
-    .market-grille { grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); }
-    .market-filtres label { font-weight: 700; }
-    .market-filtres input, .market-filtres select {
-      display: block;
-      width: 100%;
-      margin-top: 5px;
-      padding: 10px 12px;
-      border: 1px solid var(--muted);
-      border-radius: 10px;
-      background: var(--white);
-      color: var(--text);
-    }
-    .market-filtres input::placeholder { color: var(--muted); }
-    .market-carte {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    .market-carte h3 { margin: 8px 0; }
   </style>
 </head>
 
@@ -752,7 +726,7 @@
         <a href="#decouvrir">Découvrir</a>
         <a href="#culture">Culture</a>
         <a href="#medias">Nos médias</a>
-        <a href="#marketplace">Marketplace</a>
+        <a href="{% url 'explorer:marketplace' %}">Marketplace</a>
         <a href="#contact">Contact</a>
       </div>
 
@@ -985,45 +959,6 @@
     </section>
 
 
-    <section id="marketplace" aria-labelledby="marketplace-titre">
-      <div class="container">
-        <h2 id="marketplace-titre">Marketplace</h2>
-        <p>Découvrez les types de produits que les artisans et producteurs du Niger peuvent proposer ici.</p>
-        <div class="market-filtres">
-          <label>Rechercher un produit
-            <input id="market-recherche" type="search" placeholder="Ex. bijoux, paniers, dattes">
-          </label>
-          <label>Catégorie
-            <select id="market-categorie">
-              <option value="">Toutes les catégories</option>
-              <option>Artisanat</option>
-              <option>Mode et accessoires</option>
-              <option>Produits du terroir</option>
-            </select>
-          </label>
-        </div>
-        <p id="market-resultats" role="status">Exemples de produits</p>
-        <div class="market-grille">
-          <article class="market-carte" data-market-categorie="Artisanat">
-            <div class="eyebrow">Artisanat</div>
-            <h3>Poterie et vannerie</h3>
-            <p>Paniers tressés, poteries et objets décoratifs.</p>
-          </article>
-          <article class="market-carte" data-market-categorie="Mode et accessoires">
-            <div class="eyebrow">Mode et accessoires</div>
-            <h3>Bijoux et textiles</h3>
-            <p>Bijoux touaregs, vêtements et tissus locaux.</p>
-          </article>
-          <article class="market-carte" data-market-categorie="Produits du terroir">
-            <div class="eyebrow">Produits du terroir</div>
-            <h3>Saveurs du Niger</h3>
-            <p>Épices, dattes et autres produits du terroir.</p>
-          </article>
-        </div>
-        <a class="btn btn-primary" href="https://wa.me/22788376133?text=Bonjour%2C%20je%20souhaite%20proposer%20un%20produit%20sur%20la%20marketplace." target="_blank" rel="noopener">Proposer un produit sur WhatsApp</a>
-      </div>
-    </section>
-
     <section id="medias">
       <div class="container">
         <div class="social-box">
@@ -1115,7 +1050,7 @@
           <li><a href="#accueil">Accueil</a></li>
           <li><a href="#decouvrir">Destinations</a></li>
           <li><a href="#culture">Culture</a></li>
-          <li><a href="#marketplace">Marketplace</a></li>
+          <li><a href="{% url 'explorer:marketplace' %}">Marketplace</a></li>
           <li><a href="#medias">Réseaux sociaux</a></li>
         </ul>
       </div>
@@ -1339,34 +1274,6 @@
       year.textContent = new Date().getFullYear();
     }
 
-    const marketRecherche = document.getElementById("market-recherche");
-    const marketCategorie = document.getElementById("market-categorie");
-    const marketResultats = document.getElementById("market-resultats");
-    const marketCartes = document.querySelectorAll("[data-market-categorie]");
-
-    function normaliserRecherche(texte) {
-      return texte.toLocaleLowerCase("fr").normalize("NFD").replace(/\p{M}/gu, "");
-    }
-
-    function filtrerMarketplace() {
-      const recherche = normaliserRecherche(marketRecherche.value.trim());
-      let visibles = 0;
-
-      marketCartes.forEach((carte) => {
-        const correspondCategorie = !marketCategorie.value ||
-          carte.dataset.marketCategorie === marketCategorie.value;
-        const correspondRecherche = normaliserRecherche(carte.textContent).includes(recherche);
-        carte.hidden = !(correspondCategorie && correspondRecherche);
-        if (!carte.hidden) visibles += 1;
-      });
-
-      marketResultats.textContent = visibles === 0
-        ? "Aucun exemple ne correspond à votre recherche."
-        : visibles === 1 ? "1 exemple de produit" : `${visibles} exemples de produits`;
-    }
-
-    marketRecherche.addEventListener("input", filtrerMarketplace);
-    marketCategorie.addEventListener("change", filtrerMarketplace);
   </script>
 
 </body>
