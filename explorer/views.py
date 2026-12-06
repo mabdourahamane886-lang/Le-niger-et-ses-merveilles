@@ -39,3 +39,7 @@ def merveille_detail(request, slug):
         "explorer/merveille_detail.html",
         {"merveille": merveille},
     )
+
+
+def marketplace(request):
+    return render(request, "explorer/marketplace.html")

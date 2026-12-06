@@ -701,6 +701,7 @@
         text-align: center;
       }
     }
+
   </style>
 </head>
 
@@ -725,6 +726,7 @@
         <a href="#decouvrir">Découvrir</a>
         <a href="#culture">Culture</a>
         <a href="#medias">Nos médias</a>
+        <a href="{% url 'explorer:marketplace' %}">Marketplace</a>
         <a href="#contact">Contact</a>
       </div>
 
@@ -956,6 +958,7 @@
       </div>
     </section>
 
+
     <section id="medias">
       <div class="container">
         <div class="social-box">
@@ -1047,6 +1050,7 @@
           <li><a href="#accueil">Accueil</a></li>
           <li><a href="#decouvrir">Destinations</a></li>
           <li><a href="#culture">Culture</a></li>
+          <li><a href="{% url 'explorer:marketplace' %}">Marketplace</a></li>
           <li><a href="#medias">Réseaux sociaux</a></li>
         </ul>
       </div>
@@ -1269,6 +1273,7 @@
     if (year) {
       year.textContent = new Date().getFullYear();
     }
+
   </script>
 
 </body>
